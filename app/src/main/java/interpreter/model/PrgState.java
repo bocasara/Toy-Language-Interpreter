@@ -1,6 +1,7 @@
 package interpreter.model;
 
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.IList;
@@ -77,6 +78,21 @@ public class PrgState {
         return originalProgram;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public boolean isNotCompleted() {
+        return !exeStack.isEmpty();
+    }
+
+    public Optional<PrgState> oneStep() throws MyException {
+        if (exeStack.isEmpty())
+            throw new StatementException("program state stack is empty");
+        IStmt crtStmt = exeStack.pop();
+        return crtStmt.execute(this);
+    }
+
     public void setExeStack(IStack<IStmt> exeStack) {
         this.exeStack = exeStack;
     }
@@ -97,22 +113,10 @@ public class PrgState {
         this.heap = heap;
     }
 
-    public int getId() {return id;}
-    public boolean isNotComplete() {
-        return !exeStack.isEmpty();
-    }
-
-    public Optional<PrgState> oneStep() throws MyException {
-        if(exeStack.isEmpty()) {
-            throw new MyException("PrgState is empty");
-        }
-        IStmt crtStmt = exeStack.pop();
-        return crtStmt.execute(this);
-    }
-
     @Override
     public String toString() {
         return "PrgState{" +
+                "Id: " + id + "\n" +
                 "exeStack =" + exeStack + "\n" +
                 "symTable =" + symTable + "\n" +
                 "out =" + out + "\n" +
@@ -124,6 +128,7 @@ public class PrgState {
 
     public String toLogString() {
         var sb = new StringBuilder();
+        sb.append("Id: ").append(id).append("\n");
         sb.append("ExeStack:\n");
         exeStack.toList().forEach(s -> sb.append(s).append("\n"));
         sb.append("SymTable:\n");

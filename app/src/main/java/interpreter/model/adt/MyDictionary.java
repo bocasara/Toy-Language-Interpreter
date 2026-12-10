@@ -51,6 +51,12 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override
+    public IDictionary<K, V> copy() {
+        MyDictionary<K, V> copy = new MyDictionary<>();
+        copy.dictionary = new java.util.HashMap<>(this.dictionary);
+        return copy;
+    }
+    @Override
     public String toString(){
         return dictionary.toString();
     }

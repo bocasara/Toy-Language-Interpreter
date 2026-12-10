@@ -72,7 +72,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void loopCountsDownAndPrintsEachValue() throws MyException {
+    void loopCountsDownAndPrintsEachValue() throws Exception {
         // int x; x = 3; while (x > 0) { print(x); x = x - 1 }
         IStmt body = new CompStmt(
                 new PrintStmt(new VarExp("x")),

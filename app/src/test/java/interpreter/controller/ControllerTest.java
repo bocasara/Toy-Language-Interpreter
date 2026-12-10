@@ -22,7 +22,7 @@ class ControllerTest {
     @TempDir
     Path dir;
 
-    private PrgState run(interpreter.model.stmt.IStmt program) throws MyException {
+    private PrgState run(interpreter.model.stmt.IStmt program) throws Exception {
         PrgState state = PrgState.of(program);
         Controller controller = new Controller(
                 new Repository(state, dir.resolve("log.txt").toString()), false);
@@ -31,7 +31,7 @@ class ControllerTest {
     }
 
     @Test
-    void example1PrintsTwo() throws MyException {
+    void example1PrintsTwo() throws Exception {
         PrgState state = run(Examples.EX1);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(1, state.getOut().size());
@@ -39,7 +39,7 @@ class ControllerTest {
     }
 
     @Test
-    void example2PrintsEighteen() throws MyException {
+    void example2PrintsEighteen() throws Exception {
         PrgState state = run(Examples.EX2);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(1, state.getOut().size());
@@ -47,7 +47,7 @@ class ControllerTest {
     }
 
     @Test
-    void example3PrintsTwo() throws MyException {
+    void example3PrintsTwo() throws Exception {
         PrgState state = run(Examples.EX3);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(1, state.getOut().size());
@@ -55,14 +55,14 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepOnEmptyStackThrows() throws MyException {
+    void oneStepOnEmptyStackThrows() throws Exception {
         PrgState state = PrgState.of(new NopStmt());
         Controller controller = new Controller(
                 new Repository(state, dir.resolve("log.txt").toString()), false);
         controller.allStep();
 
         assertTrue(state.getExeStack().isEmpty());
-        assertThrows(StatementException.class, () -> controller.oneStep(state));
+        assertThrows(StatementException.class, state::oneStep);
     }
 
     @Test
@@ -85,7 +85,7 @@ class ControllerTest {
     }
 
     @Test
-    void example5PrintsFive() throws MyException {
+    void example5PrintsFive() throws Exception {
         PrgState s = run(Examples.EX5);
         assertEquals(new IntValue(5), s.getOut().get(0));
     }

@@ -10,6 +10,7 @@ import interpreter.model.exp.VarExp;
 import interpreter.model.stmt.AssignStmt;
 import interpreter.model.stmt.CloseFileStmt;
 import interpreter.model.stmt.CompStmt;
+import interpreter.model.stmt.ForkStmt;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.stmt.IfStmt;
 import interpreter.model.stmt.NewStmt;
@@ -137,5 +138,21 @@ public final class Examples {
         public static final IStmt EX12 = new CompStmt(new VarDeclStmt("a", new IntType()),
                 new CompStmt(new NewStmt("a", new ValExp(new IntValue(2))),
                         new PrintStmt(new VarExp("a"))));
+
+        public static final IStmt EX13 = buildEx13();
+
+        private static IStmt buildEx13() {
+            IStmt forkBody = new CompStmt(new WriteHeapStmt("a", new ValExp(new IntValue(30))),
+                    new CompStmt(new AssignStmt("v", new ValExp(new IntValue(32))),
+                            new CompStmt(new PrintStmt(new VarExp("v")),
+                                    new PrintStmt(new ReadHeapExp(new VarExp("a"))))));
+            IStmt afterFork = new CompStmt(new PrintStmt(new VarExp("v")),
+                    new PrintStmt(new ReadHeapExp(new VarExp("a"))));
+            return new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
+                            new CompStmt(new AssignStmt("v", new ValExp(new IntValue(10))),
+                                    new CompStmt(new NewStmt("a", new ValExp(new IntValue(22))),
+                                            new CompStmt(new ForkStmt(forkBody), afterFork)))));
+        }
 
     };

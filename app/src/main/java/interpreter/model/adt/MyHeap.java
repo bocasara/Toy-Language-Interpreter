@@ -11,36 +11,36 @@ public class MyHeap implements IHeap {
     private int nextFree = 1;
 
     @Override
-    public int allocate(IValue value) {
+    public synchronized int allocate(IValue value) {
         int address =  nextFree++;
         heap.put(address,value);
         return address;
     }
 
     @Override
-    public IValue get(int address) throws ADTException {
+    public synchronized IValue get(int address) throws ADTException {
         return heap.get(address);
     }
 
     @Override
-    public void update(int address, IValue value) throws ADTException {
+    public synchronized void update(int address, IValue value) throws ADTException {
         if(!heap.containsKey(address))
             throw new ADTException("Address not found in heap.");
         heap.put(address,value);
     }
 
     @Override
-    public boolean isDefined(int address) {
+    public synchronized boolean isDefined(int address) {
         return heap.containsKey(address);
     }
 
     @Override
-    public Map<Integer, IValue> getContent() {
-        return heap;
+    public synchronized Map<Integer, IValue> getContent() {
+        return new HashMap<>(heap);
     }
 
     @Override
-    public void setContent(Map<Integer, IValue> newContent) {
+    public synchronized void setContent(Map<Integer, IValue> newContent) {
         heap = new HashMap<>(newContent);
     }
 }

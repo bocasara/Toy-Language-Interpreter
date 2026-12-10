@@ -24,15 +24,15 @@ class PrgStateTest {
     void isNotCompletedReflectsTheExeStack() throws MyException {
         PrgState state = PrgState.of(new NopStmt());
 
-        assertTrue(state.isNotCompleted());   // the program is on the stack
-        state.oneStep();                      // pops and runs nop
-        assertFalse(state.isNotCompleted());  // the stack is now empty
+        assertTrue(state.isNotCompleted());
+        state.oneStep();
+        assertFalse(state.isNotCompleted());
     }
 
     @Test
     void oneStepOnAnEmptyStackThrows() throws MyException {
         PrgState state = PrgState.of(new NopStmt());
-        state.oneStep();                      // empty the stack
+        state.oneStep();
 
         assertThrows(StatementException.class, state::oneStep);
     }

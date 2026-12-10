@@ -17,20 +17,20 @@ class ForkStmtTest {
     @Test
     void forkCreatesAChildWithACopyOfTheSymTableAndTheSharedStructures() throws MyException {
         PrgState parent = PrgState.of(new NopStmt());
-        new VarDeclStmt("v", new IntType()).execute(parent);     // v -> 0 in the parent
+        new VarDeclStmt("v", new IntType()).execute(parent);
         var body = new AssignStmt("v", new ValExp(new IntValue(32)));
 
         PrgState child = new ForkStmt(body).execute(parent).orElseThrow();
 
-        assertNotEquals(parent.getId(), child.getId());          // a new id
-        assertSame(parent.getHeap(), child.getHeap());           // shared
-        assertSame(parent.getOut(), child.getOut());             // shared
-        assertSame(parent.getFileTable(), child.getFileTable()); // shared
-        assertNotSame(parent.getSymTable(), child.getSymTable()); // a copy
+        assertNotEquals(parent.getId(), child.getId());
+        assertSame(parent.getHeap(), child.getHeap());
+        assertSame(parent.getOut(), child.getOut());
+        assertSame(parent.getFileTable(), child.getFileTable());
+        assertNotSame(parent.getSymTable(), child.getSymTable());
 
-        child.oneStep();                                          // v = 32 in the child
+        child.oneStep();
         assertEquals(new IntValue(32), child.getSymTable().lookup("v"));
-        assertEquals(new IntValue(0), parent.getSymTable().lookup("v")); // parent unchanged
+        assertEquals(new IntValue(0), parent.getSymTable().lookup("v"));
     }
 
     @Test

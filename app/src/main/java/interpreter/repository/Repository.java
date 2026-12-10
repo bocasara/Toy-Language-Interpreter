@@ -11,8 +11,8 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Repository implements IRepository{
-    private final List<PrgState> prgStates;
+public class Repository implements IRepository {
+    private List<PrgState> prgStates;
     private final String logFilePath;
 
     public Repository(PrgState initialPrgState, String logFilePath) {
@@ -22,20 +22,21 @@ public class Repository implements IRepository{
     }
 
     @Override
-    public PrgState getCrtPrg() {
-        if (prgStates.isEmpty()) {
-            throw new RuntimeException("No program states available.");
-        }
-        return prgStates.getFirst();
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(prgStates);
     }
 
     @Override
-    public void logPrgStateExec() throws MyException {
-        try(var logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))){
-            logFile.println(getCrtPrg().toLogString());
-        } catch (IOException e){
+    public void setPrgList(List<PrgState> prgList) {
+        this.prgStates = new ArrayList<>(prgList);
+    }
+
+    @Override
+    public void logPrgStateExec(PrgState state) throws MyException {
+        try (var logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))) {
+            logFile.println(state.toLogString());
+        } catch (IOException e) {
             throw new RepositoryException("Cannot write the log file " + logFilePath + ": " + e.getMessage());
         }
     }
-
 }

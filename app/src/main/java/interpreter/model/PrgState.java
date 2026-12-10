@@ -1,5 +1,6 @@
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.IList;
@@ -13,6 +14,7 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
+import java.util.Optional;
 
 public class PrgState {
     private IStack<IStmt> exeStack;
@@ -21,6 +23,11 @@ public class PrgState {
     private IDictionary<StringValue, BufferedReader> fileTable;
     private IHeap heap;
     private final IStmt originalProgram;
+    private final int id;
+    private static int nextId = 1;
+
+    private static synchronized int newId() {return nextId++;}
+
 
     public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable, IList<IValue> out, IDictionary<StringValue, BufferedReader> fileTable, IHeap heap, IStmt originalProgram) {
         this.exeStack = exeStack;
@@ -30,6 +37,7 @@ public class PrgState {
         this.heap = heap;
         this.originalProgram = originalProgram;
         this.exeStack.push(originalProgram);
+        this.id = newId();
     }
 
     public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable, IList<IValue> out, IDictionary<StringValue, BufferedReader> fileTable, IStmt originalProgram) {
@@ -87,6 +95,19 @@ public class PrgState {
 
     public void setHeap(IHeap heap) {
         this.heap = heap;
+    }
+
+    public int getId() {return id;}
+    public boolean isNotComplete() {
+        return !exeStack.isEmpty();
+    }
+
+    public Optional<PrgState> oneStep() throws MyException {
+        if(exeStack.isEmpty()) {
+            throw new MyException("PrgState is empty");
+        }
+        IStmt crtStmt = exeStack.pop();
+        return crtStmt.execute(this);
     }
 
     @Override

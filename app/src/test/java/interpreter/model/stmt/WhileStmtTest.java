@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -41,7 +42,7 @@ class WhileStmtTest {
         var state = state();
         var loop = new WhileStmt(new ValExp(new BoolValue(true)), body);
 
-        assertEquals(state, loop.execute(state));
+        assertEquals(Optional.empty(), loop.execute(state));
         assertEquals(body, state.getExeStack().pop());  // body runs first
         assertEquals(loop, state.getExeStack().pop());   // loop re-tests after the body
     }

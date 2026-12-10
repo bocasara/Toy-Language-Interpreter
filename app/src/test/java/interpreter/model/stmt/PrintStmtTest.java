@@ -9,6 +9,8 @@ import interpreter.model.exp.ValExp;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PrintStmtTest {
@@ -16,7 +18,7 @@ class PrintStmtTest {
     void executeAddsEvaluatedValueToOutput() throws MyException {
         var state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new NopStmt());
 
-        assertEquals(state, new PrintStmt(new ValExp(new IntValue(7))).execute(state));
+        assertEquals(Optional.empty(), new PrintStmt(new ValExp(new IntValue(7))).execute(state));
         assertEquals(1, state.getOut().size());
         assertEquals(new IntValue(7), state.getOut().get(0));
     }

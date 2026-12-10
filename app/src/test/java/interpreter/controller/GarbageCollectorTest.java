@@ -17,9 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GarbageCollectorTest {
 
-    // A cell reachable only *through* another heap cell must survive.
-    // heap: {1 -> 20, 2 -> Ref(1), 3 -> 30}, roots {2, 3}
-    // Address 1 is reachable as 2 -> Ref(1) -> 1, so all three cells are kept.
     @Test
     void keepsCellReachableThroughAnotherHeapCell() {
         Map<Integer, IValue> heap = new HashMap<>();
@@ -36,10 +33,7 @@ class GarbageCollectorTest {
         assertTrue(result.containsKey(2));
         assertTrue(result.containsKey(3));
     }
-
-    // An unreachable cell is collected even when it points at a live cell.
-    // heap: {1 -> 10, 2 -> Ref(1), 3 -> 5}, roots {1, 3}
-    // Nothing points at address 2, so cell 2 is garbage and is dropped.
+    
     @Test
     void collectsGarbageCellThatPointsAtALiveCell() {
         Map<Integer, IValue> heap = new HashMap<>();

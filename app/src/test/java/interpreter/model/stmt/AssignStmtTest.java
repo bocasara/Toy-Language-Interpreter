@@ -11,6 +11,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -24,7 +26,7 @@ class AssignStmtTest {
         var state = state();
         state.getSymTable().put("x", new IntValue(0));
 
-        assertEquals(state, new AssignStmt("x", new ValExp(new IntValue(42))).execute(state));
+        assertEquals(Optional.empty(), new AssignStmt("x", new ValExp(new IntValue(42))).execute(state));
         assertEquals(new IntValue(42), state.getSymTable().lookup("x"));
     }
 

@@ -110,12 +110,12 @@ public final class Examples {
                                                         new ReadHeapExp(new ReadHeapExp(new VarExp("a"))),
                                                         new ValExp(new IntValue(5)))))))));
 
-        // Ex9 (1.4): Ref int v; new(v, 20); wH(v, 30); print(rH(v) + 5)
+        // Ex9 (1.4): Ref int v; new(v, 20);  print(rH(v)); wH(v, 30); print(rH(v) + 5)
         public static final IStmt EX9 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
                 new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
-                        new CompStmt(new WriteHeapStmt("v", new ValExp(new IntValue(30))),
+                        new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("v"))), new CompStmt(new WriteHeapStmt("v", new ValExp(new IntValue(30))),
                                 new PrintStmt(new ArithExp(ArithOp.ADD,
-                                        new ReadHeapExp(new VarExp("v")), new ValExp(new IntValue(5)))))));
+                                        new ReadHeapExp(new VarExp("v")), new ValExp(new IntValue(5))))))));
 
         // Ex10 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); new(v, 30); print(rH(rH(a)))
         public static final IStmt EX10 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),

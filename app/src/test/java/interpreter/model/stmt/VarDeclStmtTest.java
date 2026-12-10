@@ -12,6 +12,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -24,7 +26,7 @@ class VarDeclStmtTest {
     void executeDeclaresIntegerWithDefaultValue() throws MyException {
         var state = state();
 
-        assertEquals(state, new VarDeclStmt("x", new IntType()).execute(state));
+        assertEquals(Optional.empty(), new VarDeclStmt("x", new IntType()).execute(state));
         assertEquals(new IntValue(0), state.getSymTable().lookup("x"));
     }
 

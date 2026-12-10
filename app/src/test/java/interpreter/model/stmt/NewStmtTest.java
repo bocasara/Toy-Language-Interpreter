@@ -13,6 +13,8 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.RefValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -27,7 +29,7 @@ class NewStmtTest {
         var state = state();
         state.getSymTable().put("v", new RefValue(0, new IntType()));
 
-        assertEquals(state, new NewStmt("v", new ValExp(new IntValue(42))).execute(state));
+        assertEquals(Optional.empty(), new NewStmt("v", new ValExp(new IntValue(42))).execute(state));
 
         var ref = (RefValue) state.getSymTable().lookup("v");
         assertTrue(ref.address() != 0);

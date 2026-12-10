@@ -3,6 +3,8 @@ package interpreter.model.stmt;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 
+import java.util.Optional;
+
 public record NopStmt() implements IStmt {
 
     @Override
@@ -11,7 +13,7 @@ public record NopStmt() implements IStmt {
     }
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
-        return state;
+    public Optional<PrgState> execute(PrgState state) throws MyException {
+        return Optional.empty();
     }
 }

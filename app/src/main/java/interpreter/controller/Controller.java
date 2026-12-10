@@ -37,7 +37,8 @@ public class Controller {
         }
 
         IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
+        crtStmt.execute(state);
+        return state;
     }
 
     public void allStep() throws MyException{

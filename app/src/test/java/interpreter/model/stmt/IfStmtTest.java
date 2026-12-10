@@ -11,6 +11,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -25,7 +27,7 @@ class IfStmtTest {
         var elseStatement = new PrintStmt(new ValExp(new BoolValue(false)));
         var state = state();
 
-        assertEquals(state, new IfStmt(new ValExp(new BoolValue(true)), thenStatement, elseStatement).execute(state));
+        assertEquals(Optional.empty(), new IfStmt(new ValExp(new BoolValue(true)), thenStatement, elseStatement).execute(state));
         assertEquals(thenStatement, state.getExeStack().pop());
     }
 

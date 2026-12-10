@@ -7,14 +7,16 @@ import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class NopStmtTest {
     @Test
-    void executeReturnsUnchangedState() throws MyException {
+    void executeCreatesNoThread() throws MyException {
         var state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), new NopStmt());
 
-        assertEquals(state, new NopStmt().execute(state));
+        assertEquals(Optional.empty(), new NopStmt().execute(state));
     }
 
     @Test

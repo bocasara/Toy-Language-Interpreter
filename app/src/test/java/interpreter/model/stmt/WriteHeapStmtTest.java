@@ -13,6 +13,8 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.RefValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -27,7 +29,7 @@ class WriteHeapStmtTest {
         int address = state.getHeap().allocate(new IntValue(1));
         state.getSymTable().put("v", new RefValue(address, new IntType()));
 
-        assertEquals(state, new WriteHeapStmt("v", new ValExp(new IntValue(7))).execute(state));
+        assertEquals(Optional.empty(), new WriteHeapStmt("v", new ValExp(new IntValue(7))).execute(state));
         assertEquals(new IntValue(7), state.getHeap().get(address));
     }
 

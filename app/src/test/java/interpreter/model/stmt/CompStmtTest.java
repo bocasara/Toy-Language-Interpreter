@@ -9,6 +9,8 @@ import interpreter.model.exp.ValExp;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CompStmtTest {
@@ -22,7 +24,7 @@ class CompStmtTest {
         var second = new PrintStmt(new ValExp(new IntValue(2)));
         var state = state();
 
-        assertEquals(state, new CompStmt(first, second).execute(state));
+        assertEquals(Optional.empty(), new CompStmt(first, second).execute(state));
         assertEquals(first, state.getExeStack().pop());
         assertEquals(second, state.getExeStack().pop());
     }

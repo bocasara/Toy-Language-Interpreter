@@ -170,4 +170,13 @@ public final class Examples {
 
 
     }
+
+    public static final IStmt EX15 = new CompStmt(new VarDeclStmt("v", new IntType()),
+            new AssignStmt("v", new ValExp(new BoolValue(true))));
+
+    public static final IStmt EX16 = new CompStmt(new VarDeclStmt("v", new IntType()),
+            new IfStmt(new RelationalExp(RelOp.LT, new VarExp("v"), new ValExp(new IntValue(1))),
+                    new PrintStmt(new VarExp("v")),
+                    new PrintStmt(new ArithExp(ArithOp.ADD,
+                            new ValExp(new BoolValue(true)), new ValExp(new IntValue(1))))));
 }

@@ -159,7 +159,6 @@ public final class Examples {
     public static final IStmt EX14 = buildEx14();
 
     private static IStmt buildEx14() {
-        ;
         IStmt forkBody = new CompStmt(new AssignStmt("b", new ValExp(new IntValue(2))),
                 new PrintStmt(new VarExp("b")));
         IStmt afterFork = new PrintStmt(new VarExp("a"));

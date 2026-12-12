@@ -67,6 +67,10 @@ public class Controller {
         for (PrgState prg : prgList)
             repository.logPrgStateExec(prg);
 
+        if (displayFlag)
+            for (PrgState prg : prgList)
+                repository.display(prg);
+
         repository.setPrgList(prgList);
     }
 

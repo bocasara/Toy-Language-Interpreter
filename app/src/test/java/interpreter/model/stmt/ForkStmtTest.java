@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 class ForkStmtTest {
 
     @Test
-    void forkCreatesAChildWithACopyOfTheSymTableAndTheSharedStructures() throws MyException {
+    void forkCreatesAChild() throws MyException {
         PrgState parent = PrgState.of(new NopStmt());
         new VarDeclStmt("v", new IntType()).execute(parent);
         var body = new AssignStmt("v", new ValExp(new IntValue(32)));

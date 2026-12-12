@@ -39,4 +39,8 @@ public class Repository implements IRepository {
             throw new RepositoryException("Cannot write the log file " + logFilePath + ": " + e.getMessage());
         }
     }
+
+    public void display(PrgState state) {
+        System.out.println(state);
+    }
 }

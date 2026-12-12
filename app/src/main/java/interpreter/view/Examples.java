@@ -30,129 +30,145 @@ import interpreter.model.value.StringValue;
 
 public final class Examples {
 
-    private Examples() {}
+    private Examples() {
+    }
 
-        // Ex1: int v; v = 2; print(v)
-        public static final IStmt EX1 = new CompStmt(new VarDeclStmt("v", new IntType()),
-                new CompStmt(new AssignStmt("v", new ValExp(new IntValue(2))),
-                        new PrintStmt(new VarExp("v"))));
+    // Ex1: int v; v = 2; print(v)
+    public static final IStmt EX1 = new CompStmt(new VarDeclStmt("v", new IntType()),
+            new CompStmt(new AssignStmt("v", new ValExp(new IntValue(2))),
+                    new PrintStmt(new VarExp("v"))));
 
-        // Ex2: int a; int b; a = 2 + 3 * 5; b = a + 1; print(b)
-        public static final IStmt EX2 = new CompStmt(new VarDeclStmt("a", new IntType()),
-                new CompStmt(new VarDeclStmt("b", new IntType()),
-                        new CompStmt(new AssignStmt("a",
-                                new ArithExp(ArithOp.ADD, new ValExp(new IntValue(2)),
-                                        new ArithExp(ArithOp.MUL, new ValExp(new IntValue(3)),
-                                                new ValExp(new IntValue(5))))),
-                                new CompStmt(new AssignStmt("b",
-                                        new ArithExp(ArithOp.ADD, new VarExp("a"),
-                                                new ValExp(new IntValue(1)))),
-                                        new PrintStmt(new VarExp("b"))))));
+    // Ex2: int a; int b; a = 2 + 3 * 5; b = a + 1; print(b)
+    public static final IStmt EX2 = new CompStmt(new VarDeclStmt("a", new IntType()),
+            new CompStmt(new VarDeclStmt("b", new IntType()),
+                    new CompStmt(new AssignStmt("a",
+                            new ArithExp(ArithOp.ADD, new ValExp(new IntValue(2)),
+                                    new ArithExp(ArithOp.MUL, new ValExp(new IntValue(3)),
+                                            new ValExp(new IntValue(5))))),
+                            new CompStmt(new AssignStmt("b",
+                                    new ArithExp(ArithOp.ADD, new VarExp("a"),
+                                            new ValExp(new IntValue(1)))),
+                                    new PrintStmt(new VarExp("b"))))));
 
-        // Ex3: bool a; int v; a = true; (if a then v = 2 else v = 3); print(v)
-        public static final IStmt EX3 = new CompStmt(new VarDeclStmt("a", new BoolType()),
-                new CompStmt(new VarDeclStmt("v", new IntType()),
-                        new CompStmt(new AssignStmt("a", new ValExp(new BoolValue(true))),
-                                new CompStmt(new IfStmt(new VarExp("a"),
-                                        new AssignStmt("v", new ValExp(new IntValue(2))),
-                                        new AssignStmt("v", new ValExp(new IntValue(3)))),
-                                        new PrintStmt(new VarExp("v"))))));
+    // Ex3: bool a; int v; a = true; (if a then v = 2 else v = 3); print(v)
+    public static final IStmt EX3 = new CompStmt(new VarDeclStmt("a", new BoolType()),
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new CompStmt(new AssignStmt("a", new ValExp(new BoolValue(true))),
+                            new CompStmt(new IfStmt(new VarExp("a"),
+                                    new AssignStmt("v", new ValExp(new IntValue(2))),
+                                    new AssignStmt("v", new ValExp(new IntValue(3)))),
+                                    new PrintStmt(new VarExp("v"))))));
 
-        // Ex4: string varf; varf = "<fileName>"; openRFile(varf); int varc;
-        //      readFile(varf, varc); print(varc); readFile(varf, varc); print(varc); closeRFile(varf)
-        public static IStmt fileExample (String fileName){
-            return new CompStmt(new VarDeclStmt("varf", new StringType()),
-                    new CompStmt(new AssignStmt("varf", new ValExp(new StringValue(fileName))),
-                            new CompStmt(new OpenRFileStmt(new VarExp("varf")),
-                                    new CompStmt(new VarDeclStmt("varc", new IntType()),
-                                            new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
-                                                    new CompStmt(new PrintStmt(new VarExp("varc")),
-                                                            new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
-                                                                    new CompStmt(new PrintStmt(new VarExp("varc")),
-                                                                            new CloseFileStmt(new VarExp("varf"))))))))));
-        }
+    // Ex4: string varf; varf = "<fileName>"; openRFile(varf); int varc;
+    //      readFile(varf, varc); print(varc); readFile(varf, varc); print(varc); closeRFile(varf)
+    public static IStmt fileExample(String fileName) {
+        return new CompStmt(new VarDeclStmt("varf", new StringType()),
+                new CompStmt(new AssignStmt("varf", new ValExp(new StringValue(fileName))),
+                        new CompStmt(new OpenRFileStmt(new VarExp("varf")),
+                                new CompStmt(new VarDeclStmt("varc", new IntType()),
+                                        new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
+                                                new CompStmt(new PrintStmt(new VarExp("varc")),
+                                                        new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
+                                                                new CompStmt(new PrintStmt(new VarExp("varc")),
+                                                                        new CloseFileStmt(new VarExp("varf"))))))))));
+    }
 
-        public static final IStmt EX4 = fileExample("test.in");
+    public static final IStmt EX4 = fileExample("test.in");
 
-        // Ex5: int a; int b; a = 5; b = 7; (if a < b then print(a) else print(b))
-        public static final IStmt EX5 = new CompStmt(new VarDeclStmt("a", new IntType()),
-                new CompStmt(new VarDeclStmt("b", new IntType()),
-                        new CompStmt(new AssignStmt("a", new ValExp(new IntValue(5))),
-                                new CompStmt(new AssignStmt("b", new ValExp(new IntValue(7))),
-                                        new IfStmt(new RelationalExp(RelOp.LT, new VarExp("a"), new VarExp("b")),
-                                                new PrintStmt(new VarExp("a")),
-                                                new PrintStmt(new VarExp("b")))))));
+    // Ex5: int a; int b; a = 5; b = 7; (if a < b then print(a) else print(b))
+    public static final IStmt EX5 = new CompStmt(new VarDeclStmt("a", new IntType()),
+            new CompStmt(new VarDeclStmt("b", new IntType()),
+                    new CompStmt(new AssignStmt("a", new ValExp(new IntValue(5))),
+                            new CompStmt(new AssignStmt("b", new ValExp(new IntValue(7))),
+                                    new IfStmt(new RelationalExp(RelOp.LT, new VarExp("a"), new VarExp("b")),
+                                            new PrintStmt(new VarExp("a")),
+                                            new PrintStmt(new VarExp("b")))))));
 
-        //Ex6: int a; int b; bool c; a = 1; b = 2; c = a != b; print(c)
-        public static final IStmt EX6 = new CompStmt(new VarDeclStmt("a", new IntType()),
-                new CompStmt(new VarDeclStmt("b", new IntType()),
-                        new CompStmt(new VarDeclStmt("c", new BoolType()),
-                                new CompStmt(new AssignStmt("a", new ValExp(new IntValue(1))),
-                                        new CompStmt(new AssignStmt("b", new ValExp(new IntValue(2))),
-                                                new CompStmt(new AssignStmt("c",
-                                                        new RelationalExp(RelOp.NE, new VarExp("a"), new VarExp("b"))),
-                                                        new PrintStmt(new VarExp("c"))))))));
+    //Ex6: int a; int b; bool c; a = 1; b = 2; c = a != b; print(c)
+    public static final IStmt EX6 = new CompStmt(new VarDeclStmt("a", new IntType()),
+            new CompStmt(new VarDeclStmt("b", new IntType()),
+                    new CompStmt(new VarDeclStmt("c", new BoolType()),
+                            new CompStmt(new AssignStmt("a", new ValExp(new IntValue(1))),
+                                    new CompStmt(new AssignStmt("b", new ValExp(new IntValue(2))),
+                                            new CompStmt(new AssignStmt("c",
+                                                    new RelationalExp(RelOp.NE, new VarExp("a"), new VarExp("b"))),
+                                                    new PrintStmt(new VarExp("c"))))))));
 
-        // Ex7 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(v); print(a)
-        public static final IStmt EX7 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
-                new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
-                        new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
-                                new CompStmt(new NewStmt("a", new VarExp("v")),
-                                        new CompStmt(new PrintStmt(new VarExp("v")),
-                                                new PrintStmt(new VarExp("a")))))));
+    // Ex7 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(v); print(a)
+    public static final IStmt EX7 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
+            new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
+                    new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
+                            new CompStmt(new NewStmt("a", new VarExp("v")),
+                                    new CompStmt(new PrintStmt(new VarExp("v")),
+                                            new PrintStmt(new VarExp("a")))))));
 
-        // Ex8 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(rH(v)); print(rH(rH(a)) + 5)
-        public static final IStmt EX8 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
-                new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
-                        new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
-                                new CompStmt(new NewStmt("a", new VarExp("v")),
-                                        new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("v"))),
-                                                new PrintStmt(new ArithExp(ArithOp.ADD,
-                                                        new ReadHeapExp(new ReadHeapExp(new VarExp("a"))),
-                                                        new ValExp(new IntValue(5)))))))));
+    // Ex8 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); print(rH(v)); print(rH(rH(a)) + 5)
+    public static final IStmt EX8 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
+            new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
+                    new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
+                            new CompStmt(new NewStmt("a", new VarExp("v")),
+                                    new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("v"))),
+                                            new PrintStmt(new ArithExp(ArithOp.ADD,
+                                                    new ReadHeapExp(new ReadHeapExp(new VarExp("a"))),
+                                                    new ValExp(new IntValue(5)))))))));
 
-        // Ex9 (1.4): Ref int v; new(v, 20);  print(rH(v)); wH(v, 30); print(rH(v) + 5)
-        public static final IStmt EX9 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
-                new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
-                        new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("v"))), new CompStmt(new WriteHeapStmt("v", new ValExp(new IntValue(30))),
-                                new PrintStmt(new ArithExp(ArithOp.ADD,
-                                        new ReadHeapExp(new VarExp("v")), new ValExp(new IntValue(5))))))));
+    // Ex9 (1.4): Ref int v; new(v, 20);  print(rH(v)); wH(v, 30); print(rH(v) + 5)
+    public static final IStmt EX9 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
+            new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
+                    new CompStmt(new PrintStmt(new ReadHeapExp(new VarExp("v"))), new CompStmt(new WriteHeapStmt("v", new ValExp(new IntValue(30))),
+                            new PrintStmt(new ArithExp(ArithOp.ADD,
+                                    new ReadHeapExp(new VarExp("v")), new ValExp(new IntValue(5))))))));
 
-        // Ex10 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); new(v, 30); print(rH(rH(a)))
-        public static final IStmt EX10 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
-                new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
-                        new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
-                                new CompStmt(new NewStmt("a", new VarExp("v")),
-                                        new CompStmt(new NewStmt("v", new ValExp(new IntValue(30))),
-                                                new PrintStmt(new ReadHeapExp(new ReadHeapExp(new VarExp("a")))))))));
+    // Ex10 (1.4): Ref int v; new(v, 20); Ref Ref int a; new(a, v); new(v, 30); print(rH(rH(a)))
+    public static final IStmt EX10 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
+            new CompStmt(new NewStmt("v", new ValExp(new IntValue(20))),
+                    new CompStmt(new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
+                            new CompStmt(new NewStmt("a", new VarExp("v")),
+                                    new CompStmt(new NewStmt("v", new ValExp(new IntValue(30))),
+                                            new PrintStmt(new ReadHeapExp(new ReadHeapExp(new VarExp("a")))))))));
 
-        // Ex11 (1.4): int v; v = 4; (while (v > 0) (print(v); v = v - 1)); print(v)
-        public static final IStmt EX11 = new CompStmt(new VarDeclStmt("v", new IntType()),
-                new CompStmt(new AssignStmt("v", new ValExp(new IntValue(4))),
-                        new CompStmt(new WhileStmt(new RelationalExp(RelOp.GT, new VarExp("v"), new ValExp(new IntValue(0))),
-                                new CompStmt(new PrintStmt(new VarExp("v")),
-                                        new AssignStmt("v", new ArithExp(ArithOp.SUB, new VarExp("v"), new ValExp(new IntValue(1)))))),
-                                new PrintStmt(new VarExp("v")))));
-
-        //Ex12 int a; new(a,2); print(a);
-        public static final IStmt EX12 = new CompStmt(new VarDeclStmt("a", new IntType()),
-                new CompStmt(new NewStmt("a", new ValExp(new IntValue(2))),
-                        new PrintStmt(new VarExp("a"))));
-
-        public static final IStmt EX13 = buildEx13();
-
-        private static IStmt buildEx13() {
-            IStmt forkBody = new CompStmt(new WriteHeapStmt("a", new ValExp(new IntValue(30))),
-                    new CompStmt(new AssignStmt("v", new ValExp(new IntValue(32))),
+    // Ex11 (1.4): int v; v = 4; (while (v > 0) (print(v); v = v - 1)); print(v)
+    public static final IStmt EX11 = new CompStmt(new VarDeclStmt("v", new IntType()),
+            new CompStmt(new AssignStmt("v", new ValExp(new IntValue(4))),
+                    new CompStmt(new WhileStmt(new RelationalExp(RelOp.GT, new VarExp("v"), new ValExp(new IntValue(0))),
                             new CompStmt(new PrintStmt(new VarExp("v")),
-                                    new PrintStmt(new ReadHeapExp(new VarExp("a"))))));
-            IStmt afterFork = new CompStmt(new PrintStmt(new VarExp("v")),
-                    new PrintStmt(new ReadHeapExp(new VarExp("a"))));
-            return new CompStmt(new VarDeclStmt("v", new IntType()),
-                    new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
-                            new CompStmt(new AssignStmt("v", new ValExp(new IntValue(10))),
-                                    new CompStmt(new NewStmt("a", new ValExp(new IntValue(22))),
-                                            new CompStmt(new ForkStmt(forkBody), afterFork)))));
-        }
+                                    new AssignStmt("v", new ArithExp(ArithOp.SUB, new VarExp("v"), new ValExp(new IntValue(1)))))),
+                            new PrintStmt(new VarExp("v")))));
 
-    };
+    //Ex12 int a; new(a,2); print(a);
+    public static final IStmt EX12 = new CompStmt(new VarDeclStmt("a", new IntType()),
+            new CompStmt(new NewStmt("a", new ValExp(new IntValue(2))),
+                    new PrintStmt(new VarExp("a"))));
+
+    public static final IStmt EX13 = buildEx13();
+
+    private static IStmt buildEx13() {
+        IStmt forkBody = new CompStmt(new WriteHeapStmt("a", new ValExp(new IntValue(30))),
+                new CompStmt(new AssignStmt("v", new ValExp(new IntValue(32))),
+                        new CompStmt(new PrintStmt(new VarExp("v")),
+                                new PrintStmt(new ReadHeapExp(new VarExp("a"))))));
+        IStmt afterFork = new CompStmt(new PrintStmt(new VarExp("v")),
+                new PrintStmt(new ReadHeapExp(new VarExp("a"))));
+        return new CompStmt(new VarDeclStmt("v", new IntType()),
+                new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
+                        new CompStmt(new AssignStmt("v", new ValExp(new IntValue(10))),
+                                new CompStmt(new NewStmt("a", new ValExp(new IntValue(22))),
+                                        new CompStmt(new ForkStmt(forkBody), afterFork)))));
+    }
+
+    public static final IStmt EX14 = buildEx14();
+
+    private static IStmt buildEx14() {
+        ;
+        IStmt forkBody = new CompStmt(new AssignStmt("b", new ValExp(new IntValue(2))),
+                new PrintStmt(new VarExp("b")));
+        IStmt afterFork = new PrintStmt(new VarExp("a"));
+        return new CompStmt(new VarDeclStmt("a", new IntType()),
+                new CompStmt(new VarDeclStmt("b", new IntType()),
+                        new CompStmt(new AssignStmt("a", new ValExp(new IntValue(1))),
+                                new CompStmt(new AssignStmt("b", new ValExp(new IntValue(1))),
+                                        new CompStmt(new ForkStmt(forkBody), afterFork)))));
+
+
+    }
+}
